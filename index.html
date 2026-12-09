@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Buku Kupang - Sistem Informasi Penjualan</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome untuk Ikon Profesional -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- HALAMAN LOGIN -->
+    <div id="login-screen" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-book-open logo-icon"></i>
+                <h1>Toko Buku Kupang</h1>
+                <p>Pusat Literasi & Akademik Nusa Tenggara Timur</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username"><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="username" placeholder="Masukkan username" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password" required>
+                </div>
+                <p id="login-error" class="error-msg"></p>
+                <button type="submit" class="btn-primary btn-block">Masuk ke Sistem <i class="fas fa-arrow-right"></i></button>
+            </form>
+            <div class="login-footer">
+                <small>Jl. El Tari No. 45, Oebobo, Kota Kupang, NTT</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- APLIKASI UTAMA (Tersembunyi sebelum login) -->
+    <div id="app-screen" class="hidden">
+        <!-- Navbar -->
+        <header class="navbar no-print">
+            <div class="nav-brand">
+                <i class="fas fa-book-reader"></i>
+                <div>
+                    <h2>Toko Buku Kupang</h2>
+                    <span>Cabang Utama Oebobo - Kupang</span>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <span class="user-badge"><i class="fas fa-user-circle"></i> Kasir: <strong id="display-user">Elluan</strong></span>
+                <button onclick="printKatalog()" class="btn-outline-light" title="Cetak Daftar Katalog">
+                    <i class="fas fa-print"></i> Cetak Katalog
+                </button>
+                <button onclick="toggleCart()" class="btn-cart">
+                    <i class="fas fa-shopping-cart"></i> Keranjang <span id="cart-badge" class="badge">0</span>
+                </button>
+                <button onclick="logout()" class="btn-danger" title="Keluar Sistem">
+                    <i class="fas fa-sign-out-alt"></i> Keluar
+                </button>
+            </div>
+        </header>
+
+        <!-- Banner Informasi & Statistik -->
+        <section class="hero-banner no-print">
+            <div class="hero-content">
+                <h1>Selamat Datang di Sistem Kasir & Katalog Toko Buku Kupang</h1>
+                <p>Menyediakan buku bacaan umum, literatur lokal NTT, pemrograman, hingga persiapan tes akademik dengan harga resmi penerbit.</p>
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <i class="fas fa-book"></i>
+                        <div>
+                            <h3 id="total-books-count">16</h3>
+                            <span>Judul Tersedia</span>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-tags"></i>
+                        <div>
+                            <h3>100%</h3>
+                            <span>Buku Original</span>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-receipt"></i>
+                        <div>
+                            <h3 id="total-transactions">0</h3>
+                            <span>Transaksi Hari Ini</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter & Pencarian -->
+        <main class="main-container">
+            <div class="toolbar no-print">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" onkeyup="filterBooks()" placeholder="Cari judul buku, penulis, atau penerbit...">
+                </div>
+                <div class="filter-box">
+                    <select id="category-filter" onchange="filterBooks()">
+                        <option value="Semua">Semua Kategori</option>
+                        <option value="Sastra & Novel">Sastra & Novel</option>
+                        <option value="Teknologi & Komputer">Teknologi & Komputer</option>
+                        <option value="Pengembangan Diri">Pengembangan Diri</option>
+                        <option value="Sejarah & Budaya">Sejarah & Budaya</option>
+                        <option value="Bisnis & Ekonomi">Bisnis & Ekonomi</option>
+                        <option value="Pendidikan & Tes">Pendidikan & Tes</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Header Khusus Saat Mencetak Katalog -->
+            <div class="print-only-header">
+                <h2>DAFTAR KATALOG & HARGA BUKU RESMI</h2>
+                <p><strong>TOKO BUKU KUPANG</strong> — Jl. El Tari No. 45, Kota Kupang, Nusa Tenggara Timur</p>
+                <p id="print-date-katalog"></p>
+                <hr>
+            </div>
+
+            <!-- Grid Katalog Buku -->
+            <div id="book-grid" class="book-grid">
+                <!-- Kartu buku dirender otomatis oleh JavaScript -->
+            </div>
+        </main>
+
+        <!-- Sidebar Keranjang Belanja -->
+        <div id="cart-overlay" class="cart-overlay no-print" onclick="toggleCart()"></div>
+        <aside id="cart-sidebar" class="cart-sidebar no-print">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-bag"></i> Keranjang Belanja</h3>
+                <button onclick="toggleCart()" class="close-btn">×</button>
+            </div>
+            <div id="cart-items" class="cart-items">
+                <p class="empty-cart">Keranjang masih kosong. Silakan pilih buku.</p>
+            </div>
+            <div class="cart-footer">
+                <div class="customer-input">
+                    <label for="customer-name">Nama Pembeli:</label>
+                    <input type="text" id="customer-name" placeholder="Contoh: Odi Kase / Umum">
+                </div>
+                <div class="summary-line">
+                    <span>Total Item:</span>
+                    <strong id="cart-total-qty">0 Buku</strong>
+                </div>
+                <div class="summary-line total-price">
+                    <span>Total Bayar:</span>
+                    <strong id="cart-total-price">Rp 0</strong>
+                </div>
+                <button onclick="checkout()" class="btn-primary btn-block">
+                    <i class="fas fa-check-circle"></i> Proses & Cetak Struk
+                </button>
+            </div>
+        </aside>
+
+        <!-- Modal Struk Pembayaran (Siap Cetak) -->
+        <div id="receipt-modal" class="modal hidden">
+            <div class="modal-content">
+                <div id="printable-receipt" class="receipt-paper">
+                    <div class="receipt-header">
+                        <h2>TOKO BUKU KUPANG</h2>
+                        <p>Jl. El Tari No. 45, Oebobo, Kota Kupang - NTT</p>
+                        <p>Telp: (0380) 821-459 | NPWP: 09.254.294.3-922.000</p>
+                        <div class="dashed-line"></div>
+                    </div>
+                    <div class="receipt-meta">
+                        <p><strong>No. Nota:</strong> <span id="rec-id"></span></p>
+                        <p><strong>Tanggal:</strong> <span id="rec-date"></span></p>
+                        <p><strong>Kasir:</strong> <span id="rec-cashier"></span></p>
+                        <p><strong>Pembeli:</strong> <span id="rec-customer"></span></p>
+                    </div>
+                    <div class="dashed-line"></div>
+                    <table class="receipt-table">
+                        <thead>
+                            <tr>
+                                <th>Judul Buku</th>
+                                <th>Qty</th>
+                                <th>Harga</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rec-items"></tbody>
+                    </table>
+                    <div class="dashed-line"></div>
+                    <div class="receipt-total">
+                        <p>Total Pembayaran: <span id="rec-grand-total"></span></p>
+                        <p class="status-lunas">STATUS: LUNAS (TUNAI/QRIS)</p>
+                    </div>
+                    <div class="receipt-footer">
+                        <p>Terima kasih telah berbelanja di Toko Buku Kupang.</p>
+                        <p><em>"Membaca Membuka Jendela Dunia dari Timur Indonesia"</em></p>
+                    </div>
+                </div>
+                <div class="modal-actions no-print">
+                    <button onclick="printReceipt()" class="btn-primary"><i class="fas fa-print"></i> Cetak Struk Sekarang</button>
+                    <button onclick="closeReceipt()" class="btn-secondary">Tutup</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="app-footer no-print">
+            <p>© 2026 Toko Buku Kupang - Sistem Informasi Manajemen Penjualan Buku. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

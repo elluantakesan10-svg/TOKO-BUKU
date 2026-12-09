@@ -1,0 +1,764 @@
+/* VARIABEL WARNA TEMA BIRU & PUTIH */
+:root {
+    --primary-dark: #0A367A;
+    --primary-blue: #1565C0;
+    --primary-light: #1E88E5;
+    --accent-soft: #E3F2FD;
+    --bg-light: #F4F8FD;
+    --white: #FFFFFF;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+    --border-color: #CBD5E1;
+    --danger: #DC2626;
+    --success: #059669;
+    --shadow: 0 4px 12px rgba(21, 101, 192, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==================== HALAMAN LOGIN ==================== */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+    padding: 20px;
+}
+
+.login-card {
+    background: var(--white);
+    width: 100%;
+    max-width: 420px;
+    border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.logo-icon {
+    font-size: 46px;
+    color: var(--primary-blue);
+    background: var(--accent-soft);
+    padding: 18px;
+    border-radius: 50%;
+    margin-bottom: 12px;
+}
+
+.login-header h1 {
+    color: var(--primary-dark);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.login-header p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.15);
+}
+
+.error-msg {
+    color: var(--danger);
+    font-size: 13px;
+    margin-bottom: 12px;
+    min-height: 18px;
+    text-align: center;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--text-muted);
+    border-top: 1px solid #EEF2F6;
+    padding-top: 14px;
+}
+
+/* ==================== TOMBOL ==================== */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 12px 20px;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-outline-light {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 9px 14px;
+}
+
+.btn-outline-light:hover {
+    background: var(--white);
+    color: var(--primary-blue);
+}
+
+.btn-cart {
+    background: var(--white);
+    color: var(--primary-blue);
+    padding: 9px 16px;
+}
+
+.btn-cart:hover {
+    background: var(--accent-soft);
+}
+
+.badge {
+    background: var(--primary-blue);
+    color: var(--white);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: var(--white);
+    padding: 9px 14px;
+}
+
+.btn-danger:hover {
+    background: #B91C1C;
+}
+
+.btn-secondary {
+    background: #E2E8F0;
+    color: var(--text-dark);
+    padding: 12px 20px;
+}
+
+/* ==================== NAVBAR & HERO ==================== */
+.navbar {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 14px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-brand i {
+    font-size: 28px;
+    background: var(--white);
+    color: var(--primary-blue);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.nav-brand h2 {
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.nav-brand span {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.user-badge {
+    background: var(--primary-dark);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.hero-banner {
+    background: linear-gradient(to right, var(--primary-dark), var(--primary-blue));
+    color: var(--white);
+    padding: 32px 5%;
+    border-bottom: 4px solid #90CAF9;
+}
+
+.hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hero-content h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.hero-content p {
+    opacity: 0.9;
+    max-width: 750px;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+.stats-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 12px 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 180px;
+}
+
+.stat-box i {
+    font-size: 24px;
+    color: #90CAF9;
+}
+
+.stat-box h3 {
+    font-size: 20px;
+    line-height: 1.1;
+}
+
+.stat-box span {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* ==================== MAIN & KATALOG BUKU ==================== */
+.main-container {
+    max-width: 1280px;
+    margin: 28px auto;
+    padding: 0 5%;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    background: var(--white);
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.search-box {
+    flex: 1;
+    min-width: 260px;
+    position: relative;
+}
+
+.search-box i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-blue);
+}
+
+.search-box input {
+    width: 100%;
+    padding: 11px 14px 11px 40px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.filter-box select {
+    padding: 11px 16px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    background: var(--white);
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.book-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(21, 101, 192, 0.14);
+}
+
+.book-cover-wrapper {
+    background: var(--accent-soft);
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    position: relative;
+}
+
+.book-cover-wrapper img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.category-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--primary-blue);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 6px;
+}
+
+.book-info {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.book-author {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.book-meta {
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 12px;
+    background: #F8FAFC;
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+
+.book-price-row {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #F1F5F9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.book-price {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--primary-blue);
+}
+
+.btn-add-cart {
+    background: var(--accent-soft);
+    color: var(--primary-blue);
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+.btn-add-cart:hover {
+    background: var(--primary-blue);
+    color: var(--white);
+}
+
+/* ==================== KERANJANG SIDEBAR ==================== */
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 54, 122, 0.45);
+    z-index: 200;
+    display: none;
+}
+
+.cart-overlay.active {
+    display: block;
+}
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    background: var(--white);
+    z-index: 201;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+    transition: right 0.3s ease;
+}
+
+.cart-sidebar.active {
+    right: 0;
+}
+
+.cart-header {
+    background: var(--primary-blue);
+    color: var(--white);
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-btn {
+    background: transparent;
+    color: var(--white);
+    font-size: 26px;
+    line-height: 1;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+.empty-cart {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 40px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: #F8FAFC;
+}
+
+.cart-item-info h4 {
+    font-size: 14px;
+    color: var(--primary-dark);
+}
+
+.cart-item-info span {
+    font-size: 13px;
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.qty-btn {
+    width: 26px;
+    height: 26px;
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    color: var(--primary-dark);
+    border-radius: 4px;
+}
+
+.cart-footer {
+    padding: 18px;
+    border-top: 2px solid var(--accent-soft);
+    background: var(--white);
+}
+
+.customer-input {
+    margin-bottom: 12px;
+}
+
+.customer-input label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--primary-dark);
+}
+
+.customer-input input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.total-price {
+    font-size: 18px;
+    color: var(--primary-blue);
+    border-top: 1px dashed var(--border-color);
+    padding-top: 8px;
+    margin-bottom: 14px;
+}
+
+/* ==================== MODAL STRUK CETAK ==================== */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 300;
+    padding: 16px;
+}
+
+.modal-content {
+    background: var(--white);
+    border-radius: 12px;
+    max-width: 480px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.receipt-paper {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #000;
+}
+
+.receipt-header {
+    text-align: center;
+}
+
+.receipt-header h2 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.receipt-header p {
+    font-size: 12px;
+}
+
+.dashed-line {
+    border-top: 1px dashed #333;
+    margin: 10px 0;
+}
+
+.receipt-meta p {
+    font-size: 12px;
+    margin-bottom: 2px;
+}
+
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.receipt-table th, .receipt-table td {
+    text-align: left;
+    padding: 4px 2px;
+}
+
+.receipt-table th:last-child, .receipt-table td:last-child {
+    text-align: right;
+}
+
+.receipt-total {
+    text-align: right;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.status-lunas {
+    color: var(--success);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.receipt-footer {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 11px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.modal-actions button {
+    flex: 1;
+}
+
+.app-footer {
+    background: var(--primary-dark);
+    color: var(--white);
+    text-align: center;
+    padding: 18px;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+.print-only-header {
+    display: none;
+}
+
+/* ==================== PENGATURAN KHUSUS CETAK (PRINT) ==================== */
+@media print {
+    body {
+        background: #FFFFFF !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    /* Mode Cetak Struk jika Modal Struk terbuka */
+    body.printing-receipt #app-screen > *:not(#receipt-modal) {
+        display: none !important;
+    }
+
+    body.printing-receipt #receipt-modal {
+        position: static;
+        background: none;
+        padding: 0;
+    }
+
+    body.printing-receipt .modal-content {
+        box-shadow: none;
+        max-width: 100%;
+        padding: 0;
+    }
+
+    /* Mode Cetak Katalog Buku */
+    body.printing-katalog .print-only-header {
+        display: block;
+        text-align: center;
+        margin-bottom: 20px;
+        color: #000;
+    }
+
+    body.printing-katalog .book-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    body.printing-katalog .book-card {
+        box-shadow: none;
+        border: 1px solid #999;
+        break-inside: avoid;
+    }
+
+    body.printing-katalog .book-cover-wrapper {
+        height: 130px;
+        background: #FFF;
+    }
+}
